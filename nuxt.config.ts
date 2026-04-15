@@ -2,6 +2,16 @@
 export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss'],
   compatibilityDate: '2025-07-15',
+  experimental: {
+    serverAppConfig: false,
+  },
+  vite: {
+    build: {
+      modulePreload: {
+        polyfill: false,
+      },
+    },
+  },
   devtools: {
     enabled: true,
 
