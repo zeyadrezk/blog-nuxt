@@ -4,7 +4,7 @@ import { fetchPostBySlug, fetchRelatedPosts } from '~~/services/blogService'
 const route = useRoute()
 const slug = computed(() => String(route.params.slug ?? ''))
 
-const { data: articleState, pending } = await useAsyncData(
+const { data: articleState, pending, error: articleError } = await useAsyncData(
   () => `post-${slug.value}`,
   async () => {
     const entry = await fetchPostBySlug(slug.value)
@@ -29,6 +29,16 @@ const { data: articleState, pending } = await useAsyncData(
     }),
   },
 )
+
+if (articleError.value) {
+  throw articleError.value
+}
+
+watch(articleError, (value) => {
+  if (value) {
+    showError(value)
+  }
+})
 
 const post = computed(() => articleState.value.post)
 const relatedPosts = computed(() => articleState.value.relatedPosts)
