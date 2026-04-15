@@ -15,6 +15,11 @@
     "nuxt": "^4.4.2",
     "vue": "^3.5.32"
   },
+  "overrides": {
+    "tailwind-config-viewer": {
+      "@koa/router": "^15.4.0"
+    }
+  },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",
     "autoprefixer": "^10.5.0",
